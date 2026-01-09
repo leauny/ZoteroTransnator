@@ -9,6 +9,27 @@ declare namespace _ZoteroTypes {
     PluginPrefsMap: {
       "enable": boolean;
       "input": string;
+      "ocr.apiUrl": string;
+      "ocr.token": string;
+      "ocr.timeout": number;
+      "ocr.maxRetries": number;
+      "translation.service": string;
+      "translation.targetLang": string;
+      "translation.deepl.apiKey": string;
+      "translation.deepl.isFree": boolean;
+      "translation.openai.endpoint": string;
+      "translation.openai.apiKey": string;
+      "translation.openai.model": string;
+      "translation.openai.systemPrompt": string;
+      "translation.openai.temperature": number;
+      "advanced.translateTables": boolean;
+      "advanced.explainFormulas": boolean;
+      "advanced.skipFormulas": boolean;
+      "advanced.batchSize": number;
+      "advanced.timeout": number;
+      "advanced.maxConcurrent": number;
+      "ui.showCostEstimate": boolean;
+      "ui.confirmBeforeProcess": boolean;
     };
   }
 }

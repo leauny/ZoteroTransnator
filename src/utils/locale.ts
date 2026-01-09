@@ -70,7 +70,10 @@ interface Pattern {
 
 function _getString(
   localeString: FluentMessageId,
-  options: { branch?: string | undefined; args?: Record<string, unknown> } = {},
+  options: {
+    branch?: string | undefined;
+    args?: Record<string, unknown>;
+  } = {},
 ): string {
   const localStringWithPrefix = `${config.addonRef}-${localeString}`;
   const { branch, args } = options;

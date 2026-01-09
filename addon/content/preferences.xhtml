@@ -1,33 +1,306 @@
 <linkset>
   <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+  <html:style>
+    groupbox { max-width: 800px; } hbox[align="center"] { margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px; } hbox[align="center"] >
+    html\:label:first-child { width: 120px; flex-shrink: 0; text-align: right; }
+    html\:input[type="text"], html\:input[type="password"] { flex: 1 1 auto;
+    min-width: 0; max-width: 100%; box-sizing: border-box; } select,
+    html\:select, [preference*="translation"] select,
+    [preference*="translation.service"], [preference*="translation.targetLang"]
+    { width: 200px !important; height: 28px !important; flex: 0 0 auto
+    !important; box-sizing: border-box !important; line-height: 1.4 !important;
+    padding: 2px 4px !important; overflow: hidden !important; }
+    html\:input[type="number"] { width: 120px; min-width: 80px; flex: 0 0 auto;
+    } html\:textarea { width: 100%; box-sizing: border-box; }
+    html\:input[type="checkbox"] + html\:label { margin-left: 8px; cursor:
+    pointer; user-select: none; } html\:label[for] { cursor: pointer;
+    user-select: none; } vbox > html\:label[data-l10n-id="about-version"] {
+    font-size: 0.9em; color: #666; }
+  </html:style>
 </linkset>
-<groupbox
-  onload="Zotero.__addonInstance__.hooks.onPrefsEvent('load', { window })"
->
-  <label><html:h2 data-l10n-id="pref-title"></html:h2></label>
-  <checkbox
-    id="zotero-prefpane-__addonRef__-enable"
-    preference="enable"
-    data-l10n-id="pref-enable"
-  />
-  <hbox>
-    <html:label
-      for="zotero-prefpane-__addonRef__-input"
-      data-l10n-id="pref-input"
-    ></html:label>
+
+<!-- OCR 配置 -->
+<groupbox>
+  <label><html:h2 data-l10n-id="ocr-settings"></html:h2></label>
+
+  <hbox align="center">
+    <html:label data-l10n-id="ocr-api-url"></html:label>
     <html:input
       type="text"
-      id="zotero-prefpane-__addonRef__-input"
-      preference="input"
-    ></html:input>
+      id="zotero-prefpane-__addonRef__-ocr-apiUrl"
+      preference="ocr.apiUrl"
+      placeholder="https://aip.baidubce.com/rpc/2.0/ai_custom/v1/doc_convert"
+    />
   </hbox>
-  <hbox class="virtualized-table-container" flex="1" height="300px">
-    <html:div id="__addonRef__-table-container" />
+
+  <hbox align="center">
+    <html:label data-l10n-id="ocr-token"></html:label>
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-ocr-token"
+      preference="ocr.token"
+      data-l10n-id="ocr-token-placeholder"
+      data-l10n-attrs="placeholder"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="ocr-timeout"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-ocr-timeout"
+      preference="ocr.timeout"
+      min="30"
+      max="300"
+      value="60"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="ocr-max-retries"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-ocr-maxRetries"
+      preference="ocr.maxRetries"
+      min="0"
+      max="5"
+      value="3"
+    />
   </hbox>
 </groupbox>
+
+<!-- 翻译服务配置 -->
+<groupbox>
+  <label><html:h2 data-l10n-id="translation-settings"></html:h2></label>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-service"></html:label>
+    <html:select
+      id="zotero-prefpane-__addonRef__-translation-service"
+      preference="translation.service"
+    >
+      <html:option value="deepl">DeepL</html:option>
+      <html:option value="openai">OpenAI</html:option>
+    </html:select>
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-target-lang"></html:label>
+    <html:select
+      id="zotero-prefpane-__addonRef__-translation-targetLang"
+      preference="translation.targetLang"
+    >
+      <html:option
+        data-l10n-id="lang-chinese-simplified"
+        value="zh"
+      ></html:option>
+      <html:option data-l10n-id="lang-english" value="en"></html:option>
+      <html:option data-l10n-id="lang-japanese" value="ja"></html:option>
+      <html:option data-l10n-id="lang-korean" value="ko"></html:option>
+    </html:select>
+  </hbox>
+
+  <!-- DeepL 配置 -->
+  <separator class="thin" />
+  <label><html:h3 data-l10n-id="translation-deepl-config"></html:h3></label>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-deepl-api-key"></html:label>
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-deepl-apiKey"
+      preference="translation.deepl.apiKey"
+      data-l10n-id="translation-deepl-api-key-placeholder"
+      data-l10n-attrs="placeholder"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-deepl-isFree"
+      preference="translation.deepl.isFree"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-deepl-isFree"
+      data-l10n-id="translation-deepl-is-free"
+    ></html:label>
+  </hbox>
+
+  <!-- OpenAI 配置 -->
+  <separator class="thin" />
+  <label><html:h3 data-l10n-id="translation-openai-config"></html:h3></label>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-openai-endpoint"></html:label>
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-openai-endpoint"
+      preference="translation.openai.endpoint"
+      data-l10n-id="translation-openai-endpoint-placeholder"
+      data-l10n-attrs="placeholder"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-openai-api-key"></html:label>
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-openai-apiKey"
+      preference="translation.openai.apiKey"
+      data-l10n-id="translation-openai-api-key-placeholder"
+      data-l10n-attrs="placeholder"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-openai-model"></html:label>
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-openai-model"
+      preference="translation.openai.model"
+      data-l10n-id="translation-openai-model-placeholder"
+      data-l10n-attrs="placeholder"
+      value="gpt-4"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="translation-openai-temperature"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-openai-temperature"
+      preference="translation.openai.temperature"
+      min="0"
+      max="2"
+      step="0.1"
+      value="0.3"
+    />
+  </hbox>
+
+  <vbox>
+    <html:label data-l10n-id="translation-openai-system-prompt"></html:label>
+    <html:textarea
+      id="zotero-prefpane-__addonRef__-openai-systemPrompt"
+      preference="translation.openai.systemPrompt"
+      rows="4"
+      data-l10n-id="translation-openai-system-prompt-placeholder"
+      data-l10n-attrs="placeholder"
+    />
+  </vbox>
+</groupbox>
+
+<!-- 高级选项 -->
+<groupbox>
+  <label><html:h2 data-l10n-id="advanced-settings"></html:h2></label>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-translateTables"
+      preference="advanced.translateTables"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-translateTables"
+      data-l10n-id="advanced-translate-tables"
+    ></html:label>
+  </hbox>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-explainFormulas"
+      preference="advanced.explainFormulas"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-explainFormulas"
+      data-l10n-id="advanced-explain-formulas"
+    ></html:label>
+  </hbox>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-skipFormulas"
+      preference="advanced.skipFormulas"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-skipFormulas"
+      data-l10n-id="advanced-skip-formulas"
+    ></html:label>
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="advanced-batch-size"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-batchSize"
+      preference="advanced.batchSize"
+      min="1"
+      max="50"
+      value="10"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="advanced-timeout"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-timeout"
+      preference="advanced.timeout"
+      min="30"
+      max="600"
+      value="120"
+    />
+  </hbox>
+
+  <hbox align="center">
+    <html:label data-l10n-id="advanced-max-concurrent"></html:label>
+    <html:input
+      type="number"
+      id="zotero-prefpane-__addonRef__-maxConcurrent"
+      preference="advanced.maxConcurrent"
+      min="1"
+      max="10"
+      value="3"
+    />
+  </hbox>
+</groupbox>
+
+<!-- UI 选项 -->
+<groupbox>
+  <label><html:h2 data-l10n-id="ui-settings"></html:h2></label>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-showCostEstimate"
+      preference="ui.showCostEstimate"
+      checked="true"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-showCostEstimate"
+      data-l10n-id="ui-show-cost-estimate"
+    ></html:label>
+  </hbox>
+
+  <hbox align="center">
+    <html:input
+      type="checkbox"
+      id="zotero-prefpane-__addonRef__-confirmBeforeProcess"
+      preference="ui.confirmBeforeProcess"
+      checked="true"
+    />
+    <html:label
+      for="zotero-prefpane-__addonRef__-confirmBeforeProcess"
+      data-l10n-id="ui-confirm-before-process"
+    ></html:label>
+  </hbox>
+</groupbox>
+
+<!-- 关于 -->
 <vbox>
-  <html:label
-    data-l10n-id="pref-help"
-    data-l10n-args='{"time": "__buildTime__","name": "__addonName__","version":"__buildVersion__"}'
-  ></html:label>
+  <separator class="thin" />
+  <html:label data-l10n-id="about-version"></html:label>
 </vbox>
